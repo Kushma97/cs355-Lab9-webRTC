@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoom Clone - Welcome</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .home-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100%;
+    }
+    .home-card {
+      background: var(--panel-bg);
+      backdrop-filter: var(--glass-blur);
+      padding: 3rem;
+      border-radius: 1rem;
+      box-shadow: var(--glass-shadow);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    .home-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: var(--text-main);
+    }
+    .home-form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .home-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .home-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .home-input:focus {
+      border-color: var(--accent-color);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .home-button {
+      display: inline-block;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: var(--accent-color);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      text-decoration: none;
+    }
+    .home-button:hover {
+      background: #7c3aed; /* darker accent */
+      transform: translateY(-2px);
+    }
+    .home-button-secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border-color);
+    }
+    .home-button-secondary:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .divider {
+      margin: 2rem 0;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .divider:not(:empty)::before {
+      margin-right: 1em;
+    }
+    .divider:not(:empty)::after {
+      margin-left: 1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <div class="home-card">
+      <div class="home-title"><i class="fas fa-video"></i> Zoom Clone</div>
+      
+      <form action="/create" method="GET">
+        <div class="home-form-group">
+          <label class="home-label">Your Name</label>
+          <input type="text" name="name" class="home-input" placeholder="Enter your display name" required>
+        </div>
+        <button type="submit" class="home-button">Create New Meeting</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <form action="/join" method="GET">
+        <div class="home-form-group">
+          <label class="home-label">Room ID</label>
+          <input type="text" name="roomId" class="home-input" placeholder="Enter Room ID" value="<%= prefillRoom %>" required>
+        </div>
+        <div class="home-form-group">
+            <label class="home-label">Your Name</label>
+            <input type="text" name="name" class="home-input" placeholder="Enter your display name" required>
+        </div>
+        <button type="submit" class="home-button home-button-secondary">Join Meeting</button>
+      </form>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoom Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    const ROOM_ID = "<%= roomId %>";
+    const USER_NAME = "<%= userName %>";
+  </script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js" defer></script>
+  <!-- Peer.js -->
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js" defer></script>
+  <!-- Our script -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="main">
+    <div class="main__left">
+      <div class="main__videos">
+        <div id="video-grid">
+          <!-- Videos will be injected here -->
+        </div>
+      </div>
+      <div class="main__controls">
+        <div class="main__controls__block">
+          <div onclick="muteUnmute()" class="main__controls__button main__mute_button">
+            <i class="fas fa-microphone"></i>
+            <span>Mute</span>
+          </div>
+          <div onclick="playStop()" class="main__controls__button main__video_button">
+            <i class="fas fa-video"></i>
+            <span>Stop Video</span>
+          </div>
+        </div>
+        <div class="main__controls__block">
+          <div class="name-change-box">
+             <input type="text" id="live-name-input" placeholder="Your Name" value="<%= userName || 'Participant' %>">
+             <button class="name-change-btn" onclick="updateMyName()">Save</button>
+          </div>
+        </div>
+        <div class="main__controls__block">
+          <div class="main__controls__button" onclick="toggleInviteModal()">
+            <i class="fas fa-user-plus"></i>
+            <span>Invite</span>
+          </div>
+          <div class="main__controls__button">
+            <i class="fas fa-user-friends"></i>
+            <span>Participants</span>
+          </div>
+          <div class="main__controls__button" onclick="toggleChat()">
+            <i class="fas fa-comment-alt"></i>
+            <span>Chat</span>
+          </div>
+        </div>
+        <div class="main__controls__block">
+          <div class="main__controls__button leave_meeting">
+            <span class="leave_red">Leave Meeting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Chat right panel -->
+    <div class="main__right" id="chat-panel">
+      <div class="main__header">
+        <h6>Chat</h6>
+      </div>
+      <div class="main__chat_window">
+        <ul class="messages">
+          <!-- Messages will be injected here -->
+        </ul>
+      </div>
+      <div class="main__message_container">
+        <input id="chat_message" type="text" placeholder="Type message here...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Invite Modal Overlay -->
+  <div id="invite-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Invite Participants</h4>
+        <button class="close-btn" onclick="toggleInviteModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Share this Room ID or Link with others to let them join!</p>
+        <div class="invite-field">
+          <label>Room ID:</label>
+          <div class="invite-input-group">
+            <input type="text" readonly value="<%= roomId %>" id="modal-room-id">
+            <button onclick="copyToClipboard('modal-room-id')"><i class="fas fa-copy"></i></button>
+          </div>
+        </div>
+        <div class="invite-field">
+          <label>Invite Link:</label>
+          <div class="invite-input-group">
+            <input type="text" readonly id="modal-invite-link">
+            <button onclick="copyToClipboard('modal-invite-link')"><i class="fas fa-copy"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseUrl = window.location.origin;
+    document.getElementById('modal-invite-link').value = `${baseUrl}/?roomId=<%= roomId %>`;
+  </script>
+</body>
+</html>
